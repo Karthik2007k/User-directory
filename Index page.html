@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Directory</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 20px;
+    }
+
+    .controls {
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 8px;
+      width: 200px;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      width: 250px;
+      margin: 10px;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 5px gray;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>User Directory</h1>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Search user by name">
+    <button onclick="sortAZ()">Sort A-Z</button>
+    <button onclick="sortZA()">Sort Z-A</button>
+  </div>
+
+  <div id="userContainer" class="container"></div>
+
+  <script>
+    let users = [
+      {name: "Patricia Lebsack", email: "patricia@gmail.com", phone: "1234567890", company: "ABC Ltd"},
+      {name: "Nicholas Runolfsdottir", email: "nicholas@gmail.com", phone: "9876543210", company: "XYZ Ltd"},
+      {name: "Ervin Howell", email: "ervin@gmail.com", phone: "1112223333", company: "Tech Corp"},
+      {name: "Clementine Bauch", email: "clementine@gmail.com", phone: "4445556666", company: "Soft Inc"}
+    ];
+
+    const container = document.getElementById("userContainer");
+    const searchInput = document.getElementById("search");
+
+    function displayUsers(data) {
+      container.innerHTML = "";
+      data.forEach(user => {
+        container.innerHTML += `
+          <div class="card">
+            <h3>${user.name}</h3>
+            <p><b>Email:</b> ${user.email}</p>
+            <p><b>Phone:</b> ${user.phone}</p>
+            <p><b>Company:</b> ${user.company}</p>
+          </div>
+        `;
+      });
+    }
+
+    searchInput.addEventListener("keyup", () => {
+      let value = searchInput.value.toLowerCase();
+      let filtered = users.filter(user =>
+        user.name.toLowerCase().includes(value)
+      );
+      displayUsers(filtered);
+    });
+
+    function sortAZ() {
+      let sorted = [...users].sort((a, b) => a.name.localeCompare(b.name));
+      displayUsers(sorted);
+    }
+
+    function sortZA() {
+      let sorted = [...users].sort((a, b) => b.name.localeCompare(a.name));
+      displayUsers(sorted);
+    }
+
+    displayUsers(users);
+  </script>
+
+</body>
+</html>
